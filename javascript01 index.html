@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Form Validation</title>
+
+<style>
+body{
+font-family: Arial;
+background-color:#e6f2ff;
+}
+
+h2{
+color:#003366;
+}
+
+form{
+background-color:#ffffff;
+padding:20px;
+width:300px;
+border:2px solid #ff33aa;
+border-radius:10px;
+}
+
+input{
+width:95%;
+padding:6px;
+margin:5px 0;
+}
+
+button{
+background-color:#3399ff;
+color:white;
+border:none;
+padding:8px 15px;
+}
+
+button:hover{
+background-color:#0066cc;
+}
+</style>
+
+<script>
+function checkForm(){
+
+var n = document.getElementById("n").value;
+var e = document.getElementById("e").value;
+var p = document.getElementById("p").value;
+
+if(n==""){
+alert("Enter name");
+return false;
+}
+
+var pattern=/^[^\s@]+@[^\s@]+\.[a-z]{2,3}$/;
+
+if(!pattern.test(e)){
+alert("Invalid email");
+return false;
+}
+
+if(p.length<8){
+alert("Password must be 8 characters");
+return false;
+}
+
+alert("Form Submitted");
+}
+</script>
+
+</head>
+
+<body>
+
+<h2>Registration Form</h2>
+
+<form onsubmit="return checkForm()">
+
+Name<br>
+<input type="text" id="n"><br><br>
+
+Email<br>
+<input type="text" id="e"><br><br>
+
+Password<br>
+<input type="password" id="p"><br><br>
+
+<button type="submit">Submit</button>
+
+</form>
+
+</body>
+</html>
